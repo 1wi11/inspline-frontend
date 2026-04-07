@@ -319,9 +319,9 @@ function App() {
                   <div key={i} className={`log-entry ${log.type}`}>
                     <span className="log-time">{log.timestamp}</span>
                     <span className="log-msg">{log.message}</span>
-                    {log.detail && (
+                    {log.detail != null && (
                       <pre className="log-detail">
-                        {JSON.stringify(log.detail, null, 2)}
+                        {JSON.stringify(log.detail, null, 2) as string}
                       </pre>
                     )}
                   </div>
